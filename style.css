@@ -1,0 +1,74 @@
+:root{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:#503b49;background:#fff4f2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#ffe1df,transparent 35%),radial-gradient(circle at 90% 80%,#fce7b5,transparent 35%),#fff4f2}.shell{max-width:1400px;margin:auto;padding:3vh 3vw}header{text-align:center;margin:1rem 0 2rem}.eyebrow{font-size:.8rem;letter-spacing:.2em;color:#aa6d81;font-weight:800}h1{font-size:clamp(2.3rem,5vw,5rem);line-height:1.1;margin:.5rem 0;color:#9d526c}h1 span{font-size:.7em}header p{font-size:clamp(1rem,1.7vw,1.4rem)}.panel{background:#fffdfb;border:3px solid #f1ced4;border-radius:32px;box-shadow:0 20px 65px #a65e7730;padding:clamp(18px,3vw,45px)}.topline{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:12px}.topline>div{display:flex;flex-direction:column;gap:5px}.small{font-size:.8rem;letter-spacing:.1em;color:#9d8390}.topline strong{font-size:clamp(1.1rem,2.2vw,2rem)}.timerbox{background:#fff0e3;padding:10px 30px;border-radius:22px}.timerbox strong{font-size:clamp(2.3rem,5vw,4.5rem);line-height:1;color:#bd647a}.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,.8vw,12px);margin:clamp(25px,5vw,65px) 0 25px}.tile{width:clamp(47px,6.35vw,95px);height:clamp(69px,9vw,132px);border-radius:12px;background:linear-gradient(135deg,#fff,#fffaf3);border:2px solid #e3c8c5;box-shadow:0 7px 0 #a5c6b4,0 10px 10px #00000013;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative}.tile img{width:100%;height:100%;object-fit:contain}.tile .symbol{font-size:clamp(1.45rem,3.2vw,3.4rem);font-weight:800;line-height:1.1}.tile .suit{font-size:clamp(.55rem,1vw,.9rem);font-weight:700;margin-top:5px;letter-spacing:.05em}.tile.character .symbol{color:#c96374}.tile.bamboo .symbol{color:#438b72}.tile.dot .symbol{color:#5c8cb1}.tile.honor .symbol{color:#986aa0}.tile.bonus .symbol{color:#e0a84c}.question{text-align:center;font-size:clamp(1.2rem,2.5vw,2rem);font-weight:800;color:#8f5471}.answer{margin:25px auto 0;text-align:center;background:#f0f8ed;border:2px solid #c3dfbe;padding:20px;border-radius:20px;max-width:780px}.answer .winning{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:15px}.answer .tile{width:75px;height:105px}.answer p{margin:8px}.hidden{display:none}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}button,select{font:inherit}button{border:2px solid #d6a6b4;background:#fff;color:#8e516b;padding:15px 24px;border-radius:14px;font-weight:800;cursor:pointer}button:hover{filter:brightness(.96)}button.primary{background:#ad607e;border-color:#ad607e;color:white}.options{display:flex;justify-content:center;align-items:center;gap:25px;flex-wrap:wrap;padding:22px}.options label{display:flex;gap:9px;align-items:center}select{padding:8px;border:1px solid #d6a6b4;border-radius:8px}.subtle{padding:9px 15px}footer{text-align:center;font-size:.8rem;color:#9b8390;margin:12px}@media(max-width:600px){.shell{padding:15px}.panel{border-radius:20px;padding:14px}.tile{width:calc((100vw - 75px)/7);height:calc((100vw - 75px)/7*1.42);border-radius:7px}.hand{gap:5px}.tile .symbol{font-size:1.5rem}.tile .suit{font-size:.6rem}.topline strong{font-size:1rem}.timerbox{padding:8px 16px}.timerbox strong{font-size:2.5rem}.actions button{flex:1 1 45%;padding:12px 8px}}
+/* Event playlist controls */
+.playlist{margin-top:18px}.playlist-grid{display:flex;gap:14px;flex-wrap:wrap;align-items:end}.playlist-grid label{display:flex;flex-direction:column;gap:5px}.playlist-grid input{width:85px;padding:9px;border:1px solid #c8c8c8;border-radius:8px;font-size:17px}.playlist-status{margin:12px 0;font-weight:600}.playlist-actions{display:flex;gap:8px;flex-wrap:wrap}.playlist-actions button{padding:10px 16px}.playlist-done{padding:18px;text-align:center;font-weight:700}
+
+/* Always display the entire hand on a single horizontal row. */
+.hand{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(2px,.45vw,8px);width:100%;margin:clamp(22px,4vw,48px) 0 25px;container-type:inline-size}
+.hand .tile{flex:0 1 auto;min-width:0;width:min(95px,calc((100% - 12 * 5px)/13));height:auto;aspect-ratio:95/132;border-radius:clamp(3px,.7vw,12px)}
+.hand:has(.tile:nth-child(14)) .tile{width:min(95px,calc((100% - 14 * 5px)/15))}
+.hand .tile .symbol{font-size:clamp(.65rem,2.6vw,3.1rem)}
+.hand .tile .suit{font-size:clamp(.4rem,.8vw,.85rem);margin-top:2px}
+@media(max-width:600px){.hand{gap:2px}.hand .tile{width:calc((100% - 24px)/13);border-width:1px;box-shadow:0 3px 0 #a5c6b4}.hand:has(.tile:nth-child(14)) .tile{width:calc((100% - 28px)/15)}.hand .tile .symbol{font-size:clamp(.55rem,2.3vw,1rem)}.hand .tile .suit{font-size:clamp(.35rem,1.5vw,.6rem)}}
+
+/* Wedding presentation: refined, high-contrast, readable on a banquet projector */
+:root{color:#274a3d;background:#fff9f2}body{background:radial-gradient(circle at 8% 4%,#ffe9e6,transparent 30%),radial-gradient(circle at 93% 6%,#e6f2e8,transparent 30%),#fff9f2}.wedding-header{margin:.5rem 0 1.8rem}.wedding-header .eyebrow{color:#986c6a;font-size:clamp(.75rem,1.15vw,1rem)}.couple{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.2rem,5.5vw,5.4rem);font-weight:700;color:#8d3545;line-height:1.1;margin:.35rem 0}.wedding-date{color:#52735e;font-weight:700;letter-spacing:.13em;font-size:clamp(.85rem,1.3vw,1.2rem);margin-top:.45rem}.flourish{color:#c8838a;margin:.8rem 0;font-size:1.1rem;letter-spacing:.25em}.wedding-header h1{font-family:Georgia,'Times New Roman',serif;color:#274a3d;font-size:clamp(1.65rem,3.5vw,3.2rem);margin:.35rem 0}.wedding-header p{margin:.5rem 0;color:#586b5e}.panel{border-color:#e6d2c7}.tile{border:2px solid #3b6952;box-shadow:0 6px 0 #a5c8b4,0 8px 12px #00000016;background:#fffef9}.tile.character .symbol{color:#ba2637}.tile.bamboo .symbol{color:#1e744b}.tile.dot .symbol{color:#174e8a}.tile.honor .symbol{color:#214b79}.tile.bonus .symbol{color:#a65d37}.question{color:#315746}.actions .primary,button.primary{background:#9e4055;border-color:#9e4055}.wedding-settings{margin-top:18px;padding:20px 28px}.wedding-settings summary{font-size:1.15rem;font-weight:800;cursor:pointer;color:#315746}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.settings-grid label{display:flex;flex-direction:column;gap:7px;font-weight:700}.settings-grid input{font:inherit;width:100%;padding:12px;border:1px solid #cbb9ad;border-radius:9px;background:white}.settings-hint{color:#746f6a;font-size:.85rem}.hand .tile{flex-shrink:1}.hand{overflow:visible}@media(max-width:600px){.settings-grid{grid-template-columns:1fr}.wedding-settings{padding:15px}.couple{font-size:2.2rem}.wedding-header h1{font-size:1.55rem}}
+
+/* Wedding bilingual instructions and single-line banquet display */
+.wedding-header .instructions-zh{font-size:clamp(1rem,1.6vw,1.35rem);margin-top:-.4rem;color:#64745c}.hand{flex-wrap:nowrap;gap:clamp(2px,.45vw,8px)}.hand>.tile{flex:0 1 95px;min-width:0;width:min(6.35vw,95px);height:auto;aspect-ratio:95/132}.hand>.tile .symbol{font-size:clamp(.8rem,2.5vw,3.4rem)}@media(max-width:600px){.hand{gap:2px}.hand>.tile{width:auto;flex:1 1 0;aspect-ratio:95/132}.hand>.tile .symbol{font-size:clamp(.65rem,2.8vw,1.5rem)}.hand>.tile .suit{font-size:clamp(.3rem,1.4vw,.6rem)}}
+
+/* Distinctive illustrated tile assets; one row even on small screens. */
+.tile img{display:block;width:100%;height:100%;object-fit:fill}
+.hand .tile{padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+.answer .tile{padding:0;border:0;box-shadow:none;background:transparent}
+
+/* Correctly extracted Anisimova tiles, preserving the original aspect ratio. */
+.hand .tile, .answer .tile {aspect-ratio:130/170;}
+.tile img {width:100%;height:100%;object-fit:contain;display:block;}
+.hand .tile {overflow:hidden;}
+.answer .tile {overflow:hidden;}
+
+/* Make original flower/season artwork legible and number/colour visually explicit. */
+.hand.flower-hand .tile{position:relative;overflow:visible;}
+.flower-label{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(10px,1.0vw,14px);font-weight:900;letter-spacing:.02em;padding:1px 5px;border-radius:5px;background:white;border:1px solid #ddd;box-shadow:0 1px 3px #0002;color:#1b4c80;}
+.flower-label.red-flower{color:#c43660;border-color:#efb7cb}.flower-label.blue-season{color:#285fa7;border-color:#b8cde8}
+.hand.flower-hand{margin-bottom:42px;}
+.answer .flower-label{bottom:-17px;font-size:11px;}
+button:disabled{opacity:.4;cursor:not-allowed;}
+
+/* Keep setup controls below the projected game area. */
+.presentation-gap{height:clamp(360px,55vh,820px);pointer-events:none;}
+.game-notice{text-align:center;color:#8e516b;font-weight:700;margin-top:14px;min-height:1.4em;}
+@media(max-width:700px){.presentation-gap{height:240px}}
+
+/* Keep configuration elements available to game logic but hide them from the event UI. */
+.options[hidden], .wedding-settings[hidden]{display:none !important;}
+
+/* End-of-game celebration; visual only, never blocks controls. */
+.celebration{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;display:none}
+.celebration.active{display:block}
+.confetti{position:absolute;left:var(--x);top:-12vh;width:10px;height:17px;background:var(--color);border-radius:2px;opacity:.9;animation:confetti-fall var(--duration) linear var(--delay) infinite;transform-origin:center}
+.confetti:nth-child(3n){border-radius:50%;width:9px;height:9px}
+.confetti:nth-child(5n){width:7px;height:20px}
+@keyframes confetti-fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}7%{opacity:.95}88%{opacity:.95}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--turn));opacity:0}}
+.game-finished #question{font-size:clamp(2rem,5vw,4.5rem);font-weight:900;color:#a64b71;text-align:center;padding:clamp(35px,8vh,100px) 12px;animation:celebration-pop .8s cubic-bezier(.18,.85,.28,1.15) both}
+@keyframes celebration-pop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.confetti,.game-finished #question{animation:none!important}.celebration{display:none!important}}
+
+.fullscreen-control{display:flex;justify-content:flex-end;margin:8px 0 14px;}
+.fullscreen-control button{min-width:130px;}
+
+.game-finished .topline,.game-finished #hand,.game-finished #question,.game-finished #answer,.game-finished #gameNotice{display:none!important}
+.finale.hidden{display:none!important}
+.finale{min-height:clamp(320px,48vh,580px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 18px;background:radial-gradient(ellipse at center,#fff4d8 0%,#fff8f2 65%,#fbe8ed 100%);border:2px solid #f0d6b7;border-radius:28px;overflow:hidden;position:relative}
+.finale h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.3rem,5.8vw,5.8rem);line-height:1.14;color:#a44367;margin:14px auto;max-width:1050px;animation:finale-rise .9s cubic-bezier(.2,.8,.2,1) both}
+.finale p{font-size:clamp(1.25rem,2.4vw,2.3rem);font-weight:700;color:#476d58;margin:10px}
+.finale-trophy{font-size:clamp(4rem,8vw,7rem);animation:finale-bounce 2.3s ease-in-out infinite}
+.finale-sparkles{font-size:clamp(1.6rem,3vw,3rem);letter-spacing:.6em;color:#d6a04d;animation:finale-glow 2.4s ease-in-out infinite alternate}
+.game-finished .actions #reveal,.game-finished .actions #next,.game-finished .actions #skip{display:none}
+.game-finished .actions{margin-top:24px}
+@keyframes finale-rise{from{opacity:0;transform:translateY(24px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes finale-bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes finale-glow{from{opacity:.5;transform:scale(.94)}to{opacity:1;transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.finale *{animation:none!important}}
+
+.event-rule{font-size:clamp(.85rem,1.35vw,1.05rem);font-weight:650;color:#476d58;margin:10px auto 0;line-height:1.6}.event-rule span{display:block}
