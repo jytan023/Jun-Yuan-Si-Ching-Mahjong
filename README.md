@@ -32,7 +32,7 @@ Event presentation: Round type, minimum tai, decorative bonus tiles, wedding det
 Celebration: finishing planned rounds triggers non-blocking falling confetti and a larger congratulations message. Back and starting another round remove the effect. Reduced-motion preferences are respected.
 
 
-SVG artwork test version: this build loads the SVG file for every tile. The SVG set is a separate, more text-based design from the original Anisimova PNG artwork.
+The game uses PNG images from Anisimova?s Mahjong game pack for all 42 numbered, honor, flower and season tiles. The four Singapore animal tiles use separate SVG illustrations.
 
 ## Artwork attribution
 
