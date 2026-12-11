@@ -85,7 +85,7 @@ function generateSpecial(mode,excluded=new Set()){
  return {hand:pool.filter((_,j)=>j!==missing).sort(flowerSort),wins:[answer]};
 }
 function tileNode(i){const node=document.createElement('div');node.className='tile '+(i>=34?'bonus':i<9?'character':i<18?'dot':i<27?'bamboo':'honor');node.setAttribute('role','img');node.setAttribute('aria-label',i>=34?bonusNames[i-34]:names[i]);
- const key=i>=34?bonusNames[i-34]:assetNames[i];const img=document.createElement('img');img.src=`assets/${key}.svg`;img.alt=i>=34?bonusNames[i-34]:names[i];img.onload=()=>{symbol.remove();suit.remove();node.prepend(img)};
+ const key=i>=34?bonusNames[i-34]:assetNames[i];const img=document.createElement('img');img.src=`assets/${key}.${i>=42?'svg':'png'}`;img.alt=i>=34?bonusNames[i-34]:names[i];img.onload=()=>{symbol.remove();suit.remove();node.prepend(img)};
  const symbol=document.createElement('span');symbol.className='symbol';symbol.textContent=i>=34?['🌸','🌺','🌼','🌷','☀','🍁','❄','🌿','🐈','🐭','🐓','🐛'][i-34]:i<27?String(i%9+1):honorSymbols[i-27];
  const suit=document.createElement('span');suit.className='suit';suit.textContent=i>=34?'BONUS':i<9?'萬':i<18?'筒':i<27?'索':'HONOR';node.append(symbol,suit);if(i>=34&&i<=41){const tag=document.createElement('span');tag.className='flower-label '+(i<=37?'red-flower':'blue-season');tag.textContent=`${(i-34)%4+1} · ${i<=37?'RED':'BLUE'}`;node.append(tag);}return node;
 }
