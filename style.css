@@ -72,3 +72,17 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 @media(prefers-reduced-motion:reduce){.finale *{animation:none!important}}
 
 .event-rule{font-size:clamp(.85rem,1.35vw,1.05rem);font-weight:650;color:#476d58;margin:10px auto 0;line-height:1.6}.event-rule span{display:block}
+
+
+/* Casual guest password screen */
+.access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 12% 12%,#f8e3d8,transparent 34%),radial-gradient(circle at 92% 88%,#e6efe4,transparent 38%),#fff9f2}
+.access-gate[hidden]{display:none!important}
+.access-card{width:min(100%,420px);padding:clamp(28px,6vw,48px);text-align:center;background:#fffefb;border:2px solid #e6d2c7;border-radius:28px;box-shadow:0 18px 60px #503b4926}
+.access-mark{color:#a44367;font-size:2rem}
+.access-eyebrow{margin:.6rem 0;color:#986c6a;font-size:.75rem;font-weight:800;letter-spacing:.16em}
+.access-card h1{margin:.25rem 0;color:#274a3d;font-family:Georgia,'Times New Roman',serif;font-size:2.6rem}
+.access-card>p:not(.access-eyebrow):not(.access-error){color:#586b5e;margin:.5rem 0 1.5rem}
+.access-card label{display:block;margin:.7rem 0 .4rem;text-align:left;color:#315746;font-weight:700}
+.access-card input{display:block;width:100%;padding:13px 14px;border:1px solid #bda99c;border-radius:10px;font:inherit}
+.access-card button{width:100%;margin-top:14px}
+.access-error{min-height:1.35em;margin:.6rem 0 0;color:#a1283b;font-weight:700}

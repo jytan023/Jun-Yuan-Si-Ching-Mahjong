@@ -1,4 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wedding Game 2: Luck in Mahjong</title><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wedding Game 2: Luck in Mahjong</title><link rel="stylesheet" href="style.css"></head><body><section id="accessGate" class="access-gate" aria-labelledby="accessTitle">
+<form id="accessForm" class="access-card">
+<div class="access-mark" aria-hidden="true">&#10084;</div>
+<p class="access-eyebrow">A PRIVATE WEDDING GAME</p>
+<h1 id="accessTitle">Welcome</h1>
+<p>Enter the password to join the game.</p>
+<label for="accessPassword">Password</label>
+<input id="accessPassword" type="password" autocomplete="current-password" required autofocus>
+<button class="primary" type="submit">Open the game</button>
+<p id="accessError" class="access-error" role="alert" aria-live="polite"></p>
+</form>
+</section>
+<script>
+(() => {
+ const gate = document.getElementById('accessGate');
+ const form = document.getElementById('accessForm');
+ const field = document.getElementById('accessPassword');
+ const error = document.getElementById('accessError');
+ const password = 'FgxlK2EP5gK8OUxcoq';
+ if (sessionStorage.getItem('mahjongAccess') === 'granted') gate.hidden = true;
+ form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (field.value === password) {
+   sessionStorage.setItem('mahjongAccess', 'granted');
+   gate.hidden = true;
+   document.getElementById('coupleNames')?.focus();
+  } else {
+   error.textContent = 'That password did not match. Please try again.';
+   field.value = '';
+   field.focus();
+  }
+ });
+})();
+</script>
 <div id="celebration" class="celebration" aria-hidden="true"></div><main class="shell"><header class="wedding-header"><div class="eyebrow">WELCOME TO OUR WEDDING</div><div class="couple" id="coupleNames">Jun Yuan &amp; Si Ching</div><div class="wedding-date" id="weddingDate">26 December 2026</div><div class="flourish" aria-hidden="true">❀ ─── ♥ ─── ❀</div><h1>Wedding Game 2: Luck in Mahjong</h1><p>Check your card! If you have the winning Mahjong tile, you win a prize!</p><p lang="zh-Hans" class="instructions-zh">看看你手上的麻将牌！如果你拿到胡牌的那张，就能赢得奖品！</p><p class="event-rule">Game Rule: No minimum tai required. <span lang="zh-Hans">游戏规则：胡牌无需达到最低番数。</span></p></header>
 <section class="panel"><div class="topline"><div><span class="small">ROUND</span><strong id="round">01</strong></div><div><span class="small">MODE</span><strong id="modeLabel">4 sets + pair</strong></div></div>
 <div id="hand" class="hand" aria-label="Thirteen Mahjong tiles"></div><div id="finale" class="finale hidden" role="status" aria-live="polite"><div class="finale-sparkles" aria-hidden="true">✦ ♥ ✧ ♥ ✦</div><div class="finale-trophy" aria-hidden="true">🏆</div><h2>Congratulations to all winners!</h2><p lang="zh-Hans">恭喜所有得奖者！</p><div class="finale-sparkles" aria-hidden="true">✧ ✿ ✦ ✿ ✧</div></div>
