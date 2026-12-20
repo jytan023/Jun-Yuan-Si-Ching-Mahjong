@@ -12,7 +12,7 @@ Anisimova pack does not contain Singapore animal tiles. The four animal tiles re
 
 ## Game settings
 
-Si Ching & Jun Yuan · 26 December 2026 · Wedding Game 2: Luck in Mahjong. Includes bilingual prize instructions, one horizontal row, editable header, planned round counts, regenerate without using a round, no repeated winning tiles in a plan, one waiting tile per standard hand, no 4 winning tile, excluded special hands and optional simplified 5-visible-tai filter. No timer.
+Si Ching & Jun Yuan · 26 December 2026 · Wedding Game 2: Luck in Mahjong. Includes bilingual prize instructions, one horizontal row, editable header, planned round counts, regenerate without using a round, no repeated winning tiles in a plan, one waiting tile per standard hand, no 4 winning tile, excluded special hands and default minimum 1 visible tai and optional 5-visible-tai filter. No timer.
 
 The optional tai calculator is a simplified filter, not an exhaustive Singapore Mahjong scoring engine. Confirm 5-tai scoring against your house rules before use.
 

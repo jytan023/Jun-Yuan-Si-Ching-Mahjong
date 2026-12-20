@@ -60,12 +60,12 @@ function generate(excluded=new Set(),minimumTai=0){// Construct a valid 14-tile 
  for(let attempt=0;attempt<30000;attempt++){
   const counts=Array(34).fill(0),full=[];
   const add=(arr)=>{const incoming=new Map();arr.forEach(i=>incoming.set(i,(incoming.get(i)||0)+1));if([...incoming].some(([i,n])=>counts[i]+n>4))return false;arr.forEach(i=>{counts[i]++;full.push(i)});return true;};
-  if(!add([minimumTai>=5?rand(9):rand(34),]))continue;const pair=full[0];if(!add([pair]))continue;
+  if(!add([minimumTai>=1?rand(9):rand(34),]))continue;const pair=full[0];if(!add([pair]))continue;
   let ok=true;for(let j=0;j<4;j++){
     let made=false;for(let k=0;k<100;k++){
       const sequence=minimumTai>=5?Math.random()<.15:Math.random()<.67;let meld;
-      if(sequence){const suit=minimumTai>=5?Math.floor(pair/9):rand(3),start=rand(7);meld=[suit*9+start,suit*9+start+1,suit*9+start+2];}
-      else{const t=minimumTai>=5?Math.floor(pair/9)*9+rand(9):rand(34);meld=[t,t,t];}
+      if(sequence){const suit=minimumTai>=1?Math.floor(pair/9):rand(3),start=rand(7);meld=[suit*9+start,suit*9+start+1,suit*9+start+2];}
+      else{const t=minimumTai>=1?Math.floor(pair/9)*9+rand(9):rand(34);meld=[t,t,t];}
       if(add(meld)){made=true;break;}
     }if(!made){ok=false;break;}
   }
