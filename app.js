@@ -60,12 +60,26 @@ function generate(excluded=new Set(),minimumTai=0){// Construct a valid 14-tile 
  for(let attempt=0;attempt<30000;attempt++){
   const counts=Array(34).fill(0),full=[];
   const add=(arr)=>{const incoming=new Map();arr.forEach(i=>incoming.set(i,(incoming.get(i)||0)+1));if([...incoming].some(([i,n])=>counts[i]+n>4))return false;arr.forEach(i=>{counts[i]++;full.push(i)});return true;};
-  if(!add([minimumTai>=1?rand(9):rand(34),]))continue;const pair=full[0];if(!add([pair]))continue;
+  // For one tai, vary the qualifying pattern: full flush, half flush, all pongs,
+  // or a dragon pong. The scorer below still validates every completed hand.
+  const taiStyle=minimumTai>=5?0:minimumTai>=1?rand(4):-1;
+  const suit=rand(3),dragon=31+rand(3);
+  let pairTile;
+  if(taiStyle===0)pairTile=suit*9+rand(9); // Full flush
+  else if(taiStyle===1)pairTile=27+rand(4); // Half flush: honor pair plus one numbered suit
+  else if(taiStyle===3)pairTile=rand(34); // Dragon pong is forced below
+  else pairTile=rand(34);
+  if(!add([pairTile]))continue;const pair=full[0];if(!add([pair]))continue;
   let ok=true;for(let j=0;j<4;j++){
     let made=false;for(let k=0;k<100;k++){
       const sequence=minimumTai>=5?Math.random()<.15:Math.random()<.67;let meld;
-      if(sequence){const suit=minimumTai>=1?Math.floor(pair/9):rand(3),start=rand(7);meld=[suit*9+start,suit*9+start+1,suit*9+start+2];}
-      else{const t=minimumTai>=1?Math.floor(pair/9)*9+rand(9):rand(34);meld=[t,t,t];}
+      if(taiStyle===2){const t=rand(34);meld=[t,t,t];}
+      else if(taiStyle===3&&j===0){meld=[dragon,dragon,dragon];}
+      else if(taiStyle===0||taiStyle===1){
+        const start=rand(7),t=suit*9+rand(9);
+        meld=sequence?[suit*9+start,suit*9+start+1,suit*9+start+2]:[t,t,t];
+      }else if(sequence){const s=rand(3),start=rand(7);meld=[s*9+start,s*9+start+1,s*9+start+2];}
+      else{const t=rand(34);meld=[t,t,t];}
       if(add(meld)){made=true;break;}
     }if(!made){ok=false;break;}
   }
