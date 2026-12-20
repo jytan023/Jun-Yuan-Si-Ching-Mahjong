@@ -86,3 +86,4 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .access-card input{display:block;width:100%;padding:13px 14px;border:1px solid #bda99c;border-radius:10px;font:inherit}
 .access-card button{width:100%;margin-top:14px}
 .access-error{min-height:1.35em;margin:.6rem 0 0;color:#a1283b;font-weight:700}
+.wedding-header .instructions-en,.wedding-header .instructions-zh{font-size:clamp(1.25rem,2.1vw,1.8rem);font-weight:700;line-height:1.35}
