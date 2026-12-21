@@ -161,3 +161,5 @@ button:disabled{opacity:.4;cursor:not-allowed;}
  :fullscreen .hand.animal-hand>.tile,:fullscreen .hand.flower-hand>.tile{flex-basis:var(--stage-tile-width)}
  .answer .tile,.answer.animal-answer .tile{width:var(--stage-tile-width)}
 }
+/* Exact same tile box in the hand and reveal (including flower and animal hands). */
+.hand>.tile,.answer .tile{box-sizing:border-box!important;width:var(--stage-tile-width)!important;min-width:var(--stage-tile-width)!important;max-width:var(--stage-tile-width)!important;flex:0 0 var(--stage-tile-width)!important;height:auto!important;aspect-ratio:130/170!important}
