@@ -133,7 +133,7 @@ function showRound(mode,g,roundRevealed=false){
  if(mode==='hua')$('hand').classList.add('flower-hand');else $('hand').classList.remove('flower-hand');
  const modeLabel={standard:'4 sets + pair',hua:'花胡 · Hua Hu',animals:'4 Animals'};
  $('modeLabel').textContent=modeLabel[mode];
- $('question').textContent=mode==='standard'?'Who has the winning tile? · 谁拿到了胡牌？':mode==='hua'?'Who has the missing flower or season? · 谁拿到了最后一张花牌？':'Who has the fourth animal? · 谁拿到了第四张动物牌？';
+ $('question').textContent=mode==='standard'?'What is the winning tile, and who has it? · 胡牌是哪一张？谁拿到了？':mode==='hua'?'Who has the missing flower or season? · 谁拿到了最后一张花牌？':'Who has the fourth animal? · 谁拿到了第四张动物牌？';
  if(mode==='standard'&&$('bonus').checked){if(!visibleBonus.length)visibleBonus=shuffled(bonusNames.map((_,i)=>34+i)).slice(0,2);visibleBonus.forEach(i=>$('hand').append(tileNode(i)));}
  if(roundRevealed)reveal();
  $('back').disabled=playlist?playlistPosition===0:freePosition<=0;
