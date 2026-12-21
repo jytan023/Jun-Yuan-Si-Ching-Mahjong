@@ -141,10 +141,23 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 /* Hide the compact round/mode strip and use its space for larger normal tiles. */
 .topline[hidden]{display:none!important}
 :fullscreen .hand:not(.animal-hand):not(.flower-hand){flex-wrap:wrap;max-width:min(100%,1500px);margin:clamp(8px,1.5vh,18px) auto;gap:clamp(4px,.5vw,9px)}
-:fullscreen .hand:not(.animal-hand):not(.flower-hand)>.tile{flex:0 0 clamp(72px,min(10vw,15vh),145px)}
+:fullscreen .hand:not(.animal-hand):not(.flower-hand)>.tile{flex:0 0 var(--stage-tile-width)}
 @media(max-height:500px){
  .hand:not(.animal-hand):not(.flower-hand){flex-wrap:wrap;margin:1vh auto;gap:3px}
  .hand:not(.animal-hand):not(.flower-hand)>.tile{flex:0 0 clamp(42px,7vw,60px)}
  :fullscreen .hand:not(.animal-hand):not(.flower-hand)>.tile{flex-basis:clamp(42px,7vw,60px)}
 }
 .stage-round{margin:.1rem auto .5rem;font-size:clamp(.75rem,1.2vw,1rem);line-height:1.2;color:#52735e}.stage-round strong{font-size:1.15em}
+/* Keep every hand tile and its revealed answer at the same scale. */
+:root{--stage-tile-width:clamp(44px,7vw,105px)}
+:fullscreen{--stage-tile-width:clamp(72px,min(10vw,15vh),145px)}
+.hand.animal-hand>.tile,.hand.flower-hand>.tile{flex-basis:var(--stage-tile-width)}
+:fullscreen .hand.animal-hand>.tile,:fullscreen .hand.flower-hand>.tile{flex-basis:var(--stage-tile-width)}
+.answer .tile,.answer.animal-answer .tile{width:var(--stage-tile-width);height:auto;aspect-ratio:130/170}
+@media(max-height:500px){
+ :root{--stage-tile-width:clamp(42px,7vw,60px)}
+ :fullscreen{--stage-tile-width:clamp(42px,7vw,60px)}
+ .hand.animal-hand>.tile,.hand.flower-hand>.tile{flex-basis:var(--stage-tile-width)}
+ :fullscreen .hand.animal-hand>.tile,:fullscreen .hand.flower-hand>.tile{flex-basis:var(--stage-tile-width)}
+ .answer .tile,.answer.animal-answer .tile{width:var(--stage-tile-width)}
+}
