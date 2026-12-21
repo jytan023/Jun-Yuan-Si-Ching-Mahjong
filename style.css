@@ -131,3 +131,10 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 :fullscreen .actions{margin-top:1vh}
 :fullscreen .actions button{padding:clamp(8px,1vh,12px) clamp(12px,1vw,18px)}
 @media(max-height:500px){.answer.animal-answer .tile{width:clamp(100px,30vh,130px)}}
+/* Keep the stage HUD compact: round only, hidden mode/question, smaller controls. */
+.topline{justify-content:flex-start;text-align:left;gap:8px}
+.topline>div{gap:1px}
+.topline .small{font-size:.65rem}
+.topline strong{font-size:1rem}
+.actions button{padding:9px 14px;font-size:.9rem}
+:fullscreen .actions button{padding:7px 11px;font-size:clamp(.65rem,1.2vh,.85rem)}
