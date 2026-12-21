@@ -122,3 +122,12 @@ button:disabled{opacity:.4;cursor:not-allowed;}
  .presentation-gap{height:0}
  .fullscreen-control{margin:0}
 }
+/* Tighter stage spacing and a dedicated larger animal answer tile. */
+.answer.animal-answer .tile{width:clamp(110px,min(15vw,24vh),190px);height:auto}
+:fullscreen .panel{padding:clamp(12px,1.5vw,24px)}
+:fullscreen .hand{margin:clamp(8px,1.5vh,20px) 0}
+:fullscreen .answer{max-width:min(760px,80vw);margin:1vh auto 0;padding:clamp(8px,1vh,14px)}
+:fullscreen .answer .winning{margin:.7vh 0;gap:clamp(5px,.8vw,12px)}
+:fullscreen .actions{margin-top:1vh}
+:fullscreen .actions button{padding:clamp(8px,1vh,12px) clamp(12px,1vw,18px)}
+@media(max-height:500px){.answer.animal-answer .tile{width:clamp(100px,30vh,130px)}}
