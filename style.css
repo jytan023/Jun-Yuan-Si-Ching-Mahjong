@@ -91,3 +91,11 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 @media(min-width:601px){.shell{max-width:1540px}.hand>.tile{flex-basis:105px;width:min(7vw,105px)}}
 @media(max-width:600px){.hand{justify-content:flex-start;overflow-x:auto;padding-bottom:12px}.hand>.tile{flex:0 0 48px;max-width:none}}
 .couple{font-size:clamp(1.8rem,4vw,3.8rem)}.question{white-space:nowrap;overflow-x:auto;font-size:clamp(.68rem,1.55vw,1.5rem)}@media(max-width:600px){.couple{font-size:1.8rem}}
+/* Use the full display area in fullscreen and scale bonus hands by their tile count. */
+.hand.animal-hand>.tile{flex:0 1 clamp(120px,14vw,220px)}
+.hand.flower-hand>.tile{flex:0 1 clamp(90px,9vw,150px)}
+:fullscreen .shell{max-width:none;width:100%;padding:1.5vh 2vw}
+:fullscreen .hand>.tile{flex-basis:clamp(90px,7.5vw,150px)}
+:fullscreen .hand.animal-hand>.tile{flex-basis:clamp(180px,15vw,280px)}
+:fullscreen .hand.flower-hand>.tile{flex-basis:clamp(130px,10vw,190px)}
+:fullscreen .answer .tile{width:clamp(100px,8vw,150px);height:auto;aspect-ratio:130/170}
