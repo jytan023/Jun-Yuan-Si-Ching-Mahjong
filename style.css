@@ -86,8 +86,8 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .access-card input{display:block;width:100%;padding:13px 14px;border:1px solid #bda99c;border-radius:10px;font:inherit}
 .access-card button{width:100%;margin-top:14px}
 .access-error{min-height:1.35em;margin:.6rem 0 0;color:#a1283b;font-weight:700}
-.wedding-header .instructions-en,.wedding-header .instructions-zh{font-size:clamp(1.25rem,2.1vw,1.8rem);font-weight:700;line-height:1.35}
 .tile .tile-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.tile.image-loading .symbol,.tile.image-loading .suit{visibility:hidden}
 /* Larger hand tiles; allow horizontal scrolling on phones instead of shrinking them. */
 @media(min-width:601px){.shell{max-width:1540px}.hand>.tile{flex-basis:105px;width:min(7vw,105px)}}
 @media(max-width:600px){.hand{justify-content:flex-start;overflow-x:auto;padding-bottom:12px}.hand>.tile{flex:0 0 48px;max-width:none}}
+.couple{font-size:clamp(1.8rem,4vw,3.8rem)}.question{white-space:nowrap;overflow-x:auto;font-size:clamp(.68rem,1.55vw,1.5rem)}@media(max-width:600px){.couple{font-size:1.8rem}}
