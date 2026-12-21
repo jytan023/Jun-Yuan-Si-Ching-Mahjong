@@ -163,3 +163,6 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 }
 /* Exact same tile box in the hand and reveal (including flower and animal hands). */
 .hand>.tile,.answer .tile{box-sizing:border-box!important;width:var(--stage-tile-width)!important;min-width:var(--stage-tile-width)!important;max-width:var(--stage-tile-width)!important;flex:0 0 var(--stage-tile-width)!important;height:auto!important;aspect-ratio:130/170!important}
+/* Reserve room for the red/blue flower labels below their tiles. */
+.hand.flower-hand{padding-bottom:24px;margin-bottom:12px}
+@media(max-height:500px){.hand.flower-hand{padding-bottom:22px;margin-bottom:8px}}
