@@ -87,3 +87,4 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .access-card button{width:100%;margin-top:14px}
 .access-error{min-height:1.35em;margin:.6rem 0 0;color:#a1283b;font-weight:700}
 .wedding-header .instructions-en,.wedding-header .instructions-zh{font-size:clamp(1.25rem,2.1vw,1.8rem);font-weight:700;line-height:1.35}
+.tile .tile-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.tile.image-loading .symbol,.tile.image-loading .suit{visibility:hidden}

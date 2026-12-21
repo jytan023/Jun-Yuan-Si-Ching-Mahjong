@@ -98,10 +98,23 @@ function generateSpecial(mode,excluded=new Set()){
  const available=pool.filter(t=>!excluded.has(t) && (mode!=='hua' || ![37,41].includes(t)));if(!available.length)throw Error(`No unused ${mode} winning tiles remain`);const answer=available[rand(available.length)];const missing=pool.indexOf(answer);
  return {hand:pool.filter((_,j)=>j!==missing).sort(flowerSort),wins:[answer]};
 }
-function tileNode(i){const node=document.createElement('div');node.className='tile '+(i>=34?'bonus':i<9?'character':i<18?'dot':i<27?'bamboo':'honor');node.setAttribute('role','img');node.setAttribute('aria-label',i>=34?bonusNames[i-34]:names[i]);
- const key=i>=34?bonusNames[i-34]:assetNames[i];const img=document.createElement('img');img.src=`assets/${key}.${i>=42?'svg':'png'}`;img.alt=i>=34?bonusNames[i-34]:names[i];img.onload=()=>{symbol.remove();suit.remove();node.prepend(img)};
- const symbol=document.createElement('span');symbol.className='symbol';symbol.textContent=i>=34?['🌸','🌺','🌼','🌷','☀','🍁','❄','🌿','🐈','🐭','🐓','🐛'][i-34]:i<27?String(i%9+1):honorSymbols[i-27];
- const suit=document.createElement('span');suit.className='suit';suit.textContent=i>=34?'BONUS':i<9?'萬':i<18?'筒':i<27?'索':'HONOR';node.append(symbol,suit);if(i>=34&&i<=41){const tag=document.createElement('span');tag.className='flower-label '+(i<=37?'red-flower':'blue-season');tag.textContent=`${(i-34)%4+1} · ${i<=37?'RED':'BLUE'}`;node.append(tag);}return node;
+function tileNode(i){
+ const node=document.createElement('div');node.className='tile '+(i>=34?'bonus':i<9?'character':i<18?'dot':i<27?'bamboo':'honor')+' image-loading';
+ node.setAttribute('role','img');node.setAttribute('aria-label',i>=34?bonusNames[i-34]:names[i]);
+ const key=i>=34?bonusNames[i-34]:assetNames[i],img=document.createElement('img');
+ img.className='tile-art';img.alt=i>=34?bonusNames[i-34]:names[i];img.decoding='async';
+ img.onload=()=>{node.classList.remove('image-loading');node.classList.add('image-loaded');symbol.remove();suit.remove()};
+ img.onerror=()=>{node.classList.remove('image-loading');img.remove()};
+ img.src=`assets/${key}.${i>=42?'svg':'png'}`;
+ const symbol=document.createElement('span');symbol.className='symbol';symbol.textContent=i>=34?bonusNames[i-34]:names[i];
+ const suit=document.createElement('span');suit.className='suit';suit.textContent=i>=34?'BONUS':i<9?'WAN':i<18?'DOT':i<27?'BAMBOO':'HONOR';
+ node.append(img,symbol,suit);
+ if(i>=34&&i<=41){const tag=document.createElement('span');tag.className='flower-label '+(i<=37?'red-flower':'blue-season');tag.textContent=`${(i-34)%4+1} \u00b7 ${i<=37?'RED':'BLUE'}`;node.append(tag)}
+ return node;
+}
+function warmTileAssets(){
+ const paths=[...assetNames.map(name=>`assets/${name}.png`),...bonusNames.slice(0,8).map(name=>`assets/${name}.png`),...bonusNames.slice(8).map(name=>`assets/${name}.svg`)];
+ paths.forEach(src=>{const image=new Image();image.decoding='async';image.src=src});
 }
 function generateFor(mode, excluded=new Set()) {return mode==='standard'?generate(excluded,minimumTaiSetting()):generateSpecial(mode,excluded);}
 function availableStandardAnswers(excluded){return Array.from({length:34},(_,i)=>i).filter(i=>!isFour(i)&&!excluded.has(i));}
@@ -258,4 +271,5 @@ function fillWedding(w){$('brideName').value=w.bride;$('groomName').value=w.groo
 $('saveWedding').onclick=()=>{const w={bride:$('brideName').value.trim(),groom:$('groomName').value.trim(),date:$('dateInput').value,title:$('gameTitle').value.trim()};if(!w.bride||!w.groom||!w.title){alert('Please enter both names and the game title.');return;}try{localStorage.setItem('mahjongWeddingDetails',JSON.stringify(w))}catch{}renderWedding(w);};
 $('resetWedding').onclick=()=>{try{localStorage.removeItem('mahjongWeddingDetails')}catch{}fillWedding(weddingDefaults)};
 fillWedding(readWedding());
+warmTileAssets();
 $('applyPlaylist').click();
